@@ -2,6 +2,20 @@
 # Created: 12 March,2020, 7:06 PM
 # Email: aqeel.anwar@gatech.edu
 
+"""
+Tic Tac Toe Game
+
+This program implements a graphical Tic Tac Toe game using Python and Tkinter.
+Two players can play the game by clicking on the grid.
+
+Features:
+- Two-player gameplay
+- Automatic win and tie detection
+- Score tracking system
+
+Run the program using:
+python main.py
+"""
 from tkinter import *
 import numpy as np
 
@@ -17,6 +31,11 @@ class Tic_Tac_Toe():
     # ------------------------------------------------------------------
     # Initialization Functions:
     # ------------------------------------------------------------------
+
+     """
+    Initializes the game window, board, and default variables.
+    """
+    
     def __init__(self):
         self.window = Tk()
         self.window.title('Tic-Tac-Toe')
@@ -43,6 +62,9 @@ class Tic_Tac_Toe():
     def mainloop(self):
         self.window.mainloop()
 
+    """
+    Draws the grid lines for the Tic Tac Toe board.
+    """
     def initialize_board(self):
         for i in range(2):
             self.canvas.create_line((i + 1) * size_of_board / 3, 0, (i + 1) * size_of_board / 3, size_of_board)
@@ -60,7 +82,10 @@ class Tic_Tac_Toe():
     # Drawing Functions:
     # The modules required to draw required game based object on canvas
     # ------------------------------------------------------------------
-
+   
+    """
+    Draws an O symbol at the given logical position.
+    """
     def draw_O(self, logical_position):
         logical_position = np.array(logical_position)
         # logical_position = grid value on the board
@@ -70,6 +95,9 @@ class Tic_Tac_Toe():
                                 grid_position[0] + symbol_size, grid_position[1] + symbol_size, width=symbol_thickness,
                                 outline=symbol_O_color)
 
+    """
+    Draws an X symbol at the given logical position.
+    """
     def draw_X(self, logical_position):
         grid_position = self.convert_logical_to_grid_position(logical_position)
         self.canvas.create_line(grid_position[0] - symbol_size, grid_position[1] - symbol_size,
@@ -189,7 +217,7 @@ class Tic_Tac_Toe():
         logical_position = self.convert_grid_to_logical_position(grid_position)
 
         if not self.reset_board:
-            if self.player_X_turns:
+            if self.player_X_turns:        # Check whose turn it is (Player X or Player O)
                 if not self.is_grid_occupied(logical_position):
                     self.draw_X(logical_position)
                     self.board_status[logical_position[0]][logical_position[1]] = -1
