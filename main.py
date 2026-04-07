@@ -181,33 +181,33 @@ class Tic_Tac_Toe():
         return gameover
 
 
+def make_move(self, logical_position):
+    if self.player_X_turns:
+        self.draw_X(logical_position)
+        self.board_status[logical_position[0]][logical_position[1]] = -1
+    else:
+        self.draw_O(logical_position)
+        self.board_status[logical_position[0]][logical_position[1]] = 1
 
+    # Switch turn
+    self.player_X_turns = not self.player_X_turns
 
 
     def click(self, event):
-        grid_position = [event.x, event.y]
-        logical_position = self.convert_grid_to_logical_position(grid_position)
+    grid_position = [event.x, event.y]
+    logical_position = self.convert_grid_to_logical_position(grid_position)
 
-        if not self.reset_board:
-            if self.player_X_turns:
-                if not self.is_grid_occupied(logical_position):
-                    self.draw_X(logical_position)
-                    self.board_status[logical_position[0]][logical_position[1]] = -1
-                    self.player_X_turns = not self.player_X_turns
-            else:
-                if not self.is_grid_occupied(logical_position):
-                    self.draw_O(logical_position)
-                    self.board_status[logical_position[0]][logical_position[1]] = 1
-                    self.player_X_turns = not self.player_X_turns
+    if not self.reset_board:
+        if not self.is_grid_occupied(logical_position):
+            self.make_move(logical_position)
 
-            # Check if game is concluded
-            if self.is_gameover():
-                self.display_gameover()
-                # print('Done')
-        else:  # Play Again
-            self.canvas.delete("all")
-            self.play_again()
-            self.reset_board = False
+        # Check if game is over
+        if self.is_gameover():
+            self.display_gameover()
+    else:
+        self.canvas.delete("all")
+        self.play_again()
+        self.reset_board = False
 
 
 game_instance = Tic_Tac_Toe()
